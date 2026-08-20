@@ -1,0 +1,503 @@
+/* =====================================================================
+   AI TOOLKIT — Design System
+   From toolkit-design-plan.md: VARIANCE 3 · MOTION 2 · DENSITY 6
+   Monospace-heavy diagnostic panel. Dense, functional, trustworthy.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* ── Shared token base (Lifecore sibling) ── */
+  --paper:    #FAF9F6;
+  --ink:      #1A1A18;
+  --ink-quiet:#6B6B66;
+  --line:     #E0DFDB;
+  --surface:  #F2F1ED;
+
+  /* ── Toolkit status colors ── */
+  --ok:       #4A6D5C;
+  --warn:     #B8863B;
+  --fail:     #B24C2F;
+  --dim:      #8A8680;
+
+  /* ── Typography ── */
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+  /* ── Spacing (4px base, dense) ── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* ── Row height ── */
+  --row-h: 36px;
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:    #161614;
+    --ink:      #E8E8E4;
+    --ink-quiet:#8A8A84;
+    --line:     #2E2E2A;
+    --surface:  #1E1E1C;
+  }
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* ── App Shell ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header bar ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.header-status {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-quiet);
+  margin-left: auto;
+}
+
+/* ── Tab bar ── */
+.tabs {
+  display: flex;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--sp-5);
+  gap: 0;
+}
+
+.tab {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  padding: var(--sp-3) var(--sp-4);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.1s;
+  user-select: none;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.tab:hover { color: var(--ink); }
+
+.tab[data-active="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+/* ── Content area ── */
+.content {
+  flex: 1;
+  padding: var(--sp-5);
+}
+
+/* ── Section headers ── */
+.section-header {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  margin-bottom: var(--sp-2);
+}
+
+/* ── Key rows ── */
+.key-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.key-row {
+  display: flex;
+  align-items: center;
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  gap: var(--sp-3);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.key-row:hover { background: var(--surface); }
+
+.key-row[data-disabled="true"] { opacity: 0.45; }
+
+/* ── Status dots (●○✕) ── */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot[data-status="ok"]      { background: var(--ok); }
+.dot[data-status="resting"] { background: var(--warn); }
+.dot[data-status="fail"]    { background: var(--fail); }
+.dot[data-status="off"]     { background: var(--dim); }
+
+/* ── Field columns ── */
+.field-nickname {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field-provider {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-quiet);
+  min-width: 100px;
+  text-transform: lowercase;
+}
+
+.field-model {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-quiet);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field-score {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.1s, background 0.1s;
+}
+
+.btn:hover {
+  border-color: var(--ink-quiet);
+  background: var(--surface);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.btn-ok:hover {
+  background: rgba(74, 109, 92, 0.08);
+}
+
+/* ── Add key form ── */
+.add-form {
+  padding: var(--sp-3);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: var(--sp-4);
+  animation: slideDown 0.15s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.form-row {
+  display: flex;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.form-row:last-child { margin-bottom: 0; }
+
+.input {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  flex: 1;
+}
+
+.input:focus { border-color: var(--ink-quiet); }
+
+.input-masked {
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.select {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: var(--sp-6) var(--sp-4);
+  color: var(--ink-quiet);
+}
+
+.empty-state p {
+  font-family: var(--sans);
+  font-size: 14px;
+  margin-bottom: var(--sp-3);
+}
+
+/* ── Toast / flash ── */
+.flash {
+  animation: flash 0.4s ease;
+}
+
+@keyframes flash {
+  0%   { background: rgba(74, 109, 92, 0.12); }
+  100% { background: transparent; }
+}
+
+.flash-fail {
+  animation: flashFail 0.4s ease;
+}
+
+@keyframes flashFail {
+  0%   { background: rgba(178, 76, 47, 0.12); }
+  100% { background: transparent; }
+}
+
+/* ── Key detail expand ── */
+.key-detail {
+  padding: var(--sp-3);
+  padding-left: calc(8px + var(--sp-3) + var(--sp-3));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  animation: slideDown 0.15s ease;
+}
+
+.key-detail .detail-row {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-bottom: var(--sp-2);
+}
+
+.key-detail .detail-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  min-width: 60px;
+}
+
+.key-detail .detail-value {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ── Actions ── */
+.action-row {
+  display: flex;
+  align-items: center;
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  gap: var(--sp-3);
+}
+
+.action-row[data-risk="high"] {
+  border-left: 2px solid var(--warn);
+}
+
+.action-actions {
+  display: flex;
+  gap: var(--sp-2);
+  margin-left: auto;
+}
+
+/* ── Logs ── */
+.log-row {
+  display: flex;
+  align-items: center;
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  gap: var(--sp-3);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.log-time {
+  color: var(--ink-quiet);
+  min-width: 50px;
+}
+
+.log-level {
+  font-weight: 500;
+  min-width: 32px;
+}
+
+.log-level[data-level="ok"] { color: var(--ok); }
+.log-level[data-level="fail"] { color: var(--fail); }
+.log-level[data-level="warn"] { color: var(--warn); }
+
+.log-source {
+  color: var(--ink-quiet);
+  min-width: 100px;
+}
+
+.log-detail {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Connections ── */
+.connection-row {
+  display: flex;
+  align-items: center;
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  gap: var(--sp-3);
+}
+
+.connection-label {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 100px;
+}
+
+.connection-status {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-quiet);
+  flex: 1;
+}
+
+/* ── Loading skeleton ── */
+.skeleton {
+  height: var(--row-h);
+  background: linear-gradient(90deg, var(--line) 25%, var(--surface) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+  border-bottom: 1px solid var(--line);
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .tabs { overflow-x: auto; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .field-model { display: none; }
+  .content { padding: var(--sp-3); }
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.toolbar-right {
+  margin-left: auto;
+  display: flex;
+  gap: var(--sp-2);
+}
+
+/* ── Spinner ── */
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -1px;
+  margin-right: var(--sp-1);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
